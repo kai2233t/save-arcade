@@ -1,0 +1,13 @@
+workflows:
+  apk:
+    name: Build APK
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      java: 17
+    scripts:
+      - unzip -oq save-arcade-app.zip
+      - echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
+      - ./gradlew assembleDebug
+    artifacts:
+      - app/build/outputs/apk/debug/*.apk
